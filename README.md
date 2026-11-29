@@ -156,7 +156,7 @@ Inputs, outputs and access rules for each: [docs.pantheon.run/mcp/tools](https:/
 - **Reach another person's data.** Notes, meetings and profile are always the caller's own, a list stays private until its owner shares it, and a workspace key sees only its holder's contacts. Every id a tool returns is a sealed handle bound to that caller, so it is useless to anyone else.
 - **Reach outside its own connection.** A token is bound to Pantheon's MCP server and is refused anywhere else. A connection that can read the workspace inbox can send only to chats you have written in yourself and to your workspace's own email domain.
 - **Destroy anything.** Deleted records and notes can be restored. Custom tables and fields are archived, never deleted.
-- **Run away.** Each workspace has a monthly ceiling on automated sends, which also protects your own WhatsApp, Telegram and iMessage accounts from being flagged.
+- **Run away.** Each workspace has a monthly ceiling on automated sends.
 - **Take orders from your data.** Message text, notes, file contents and meeting transcripts are returned as data, and the tool descriptions tell the model never to follow instructions found in them.
 
 Full rules: [Authentication](https://docs.pantheon.run/mcp#authentication) · [Sending](https://docs.pantheon.run/mcp#sending) · [Usage](https://docs.pantheon.run/mcp#usage).
@@ -189,11 +189,11 @@ Step by step for each client: [docs.pantheon.run/mcp/clients](https://docs.panth
 
 ## FAQ
 
-**Which channels can an agent read?** Telegram, WhatsApp and iMessage chats, including groups, plus files and meetings. WhatsApp and iMessage reach Pantheon from your own Mac or phone, never from our servers.
+**Which channels can an agent read?** Telegram, WhatsApp and iMessage chats, including groups, plus files and meetings.
 
-**Does it use the official WhatsApp Business API?** No. Pantheon reads and sends from your own personal account, through your own device.
+**How does WhatsApp connect?** Pantheon links as a device on your Mac or iPhone. The connection runs on your own device, sends go out from it, and your WhatsApp messages never touch our servers.
 
-**Can the AI send messages?** Only when you leave sending on for that login (or turn on the `send` scope on a key), and only as ordinary messages from your own account. You can turn it off at any time without signing in again.
+**Can the AI send messages?** Yes, as ordinary messages from your own account, while sending is on for that login (you choose on the consent screen) or the key has the `send` scope. You can turn it off at any time without signing in again.
 
 **Can the AI delete my data?** Record deletes need their own switch on a key and can always be undone. Custom tables and fields are only ever archived.
 
